@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="zh-MY">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="心型 XinType — 大马华人性格测验。32道题，16种性格类型，用大马生活方式诠释你的真实性格。Malaysian Chinese personality quiz.">
+<meta property="og:title" content="心型 XinType — 你是哪种大马华人？">
+<meta property="og:description" content="32道题发现你的性格类型。你是老板型、独立创作人还是自由旅人？">
+<meta property="og:type" content="website">
+<title>心型 XinType — 大马华人性格测验</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f4f2f0;color:#1a1a1a;min-height:100vh;font-size:16px}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px 80px}
+header{padding:18px 0 0;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:20px;font-weight:700;color:#1a1a1a;letter-spacing:-.5px}
+.brand-sub{font-size:12px;font-weight:400;color:#aaa;margin-left:6px}
+.lang-bar{display:flex;background:#fff;border:1px solid #e0dbd0;border-radius:20px;overflow:hidden;padding:2px}
+.lang-bar button{background:none;border:none;padding:5px 14px;font-size:12px;cursor:pointer;color:#999;border-radius:16px;transition:all .15s;font-family:inherit}
+.lang-bar button.on{background:#1a1a1a;color:#fff;font-weight:500}
+.ad-slot{background:#ece9e4;border:1.5px dashed #ccc;border-radius:10px;padding:16px;text-align:center;font-size:12px;color:#bbb;margin:14px 0;line-height:1.6}
+.ad-slot strong{display:block;font-size:13px;color:#aaa;margin-bottom:4px}
+.screen{display:none}.screen.on{display:block}
+.intro-eyebrow{font-size:11px;color:#aaa;letter-spacing:.1em;text-transform:uppercase;margin-top:26px;margin-bottom:8px}
+.intro-title{font-size:46px;font-weight:800;line-height:1;color:#1a1a1a;margin-bottom:4px;letter-spacing:-2px}
+.intro-tagline{font-size:14px;color:#999;margin-bottom:18px}
+.intro-desc{background:#fff;border:1px solid #e0dbd0;border-radius:16px;padding:16px 18px;margin-bottom:16px;font-size:15px;line-height:1.75;color:#555}
+.type-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:18px}
+.type-chip{background:#fff;border:1px solid #e0dbd0;border-radius:11px;padding:9px 6px;text-align:center;cursor:default}
+.type-chip .icon{font-size:18px;display:block;margin-bottom:3px}
+.type-chip strong{display:block;font-size:11px;color:#1a1a1a;font-weight:600;line-height:1.3;margin-bottom:2px}
+.type-chip span{font-size:10px;color:#aaa;line-height:1.2}
+.start-btn{width:100%;background:#1a1a1a;color:#fff;border:none;border-radius:14px;padding:17px;font-size:16px;font-weight:600;cursor:pointer;transition:opacity .15s;font-family:inherit}
+.start-btn:hover{opacity:.82}
+.progress-wrap{padding-top:22px;margin-bottom:6px}
+.progress-bar{height:3px;background:#e0dbd0;border-radius:2px}
+.progress-fill{height:3px;background:#1a1a1a;border-radius:2px;transition:width .35s ease}
+.q-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#bbb;margin:10px 0 18px}
+.q-cat{background:#ece9e4;color:#999;border-radius:20px;padding:3px 11px;font-size:11px}
+.q-text{font-size:18px;font-weight:600;line-height:1.5;color:#1a1a1a;margin-bottom:18px}
+.opt-list{display:flex;flex-direction:column;gap:9px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid #e0dbd0;border-radius:13px;padding:14px 17px;font-size:15px;color:#333;cursor:pointer;line-height:1.55;transition:background .12s,border-color .12s;font-family:inherit}
+.opt:hover{background:#f0ede8;border-color:#c8c0b0}
+.opt.sel{background:#eef3fd;border-color:#5580dc;color:#2a50be}
+.nav-row{display:flex;justify-content:flex-start;margin-top:14px}
+.back-btn{background:#fff;border:1px solid #e0dbd0;border-radius:10px;padding:9px 17px;font-size:13px;color:#999;cursor:pointer;font-family:inherit;transition:all .12s}
+.back-btn:hover{border-color:#bbb;color:#555}
+.res-top{margin-top:22px;margin-bottom:14px}
+.res-code-badge{display:inline-block;background:#1a1a1a;color:#fff;font-size:12px;font-weight:700;padding:4px 13px;border-radius:20px;letter-spacing:.06em;margin-bottom:8px}
+.res-archetype-badge{display:inline-block;background:#ece9e4;color:#888;font-size:12px;padding:4px 13px;border-radius:20px;margin-left:7px;border:1px solid #e0dbd0}
+.res-icon{font-size:36px;display:block;margin-bottom:8px}
+.res-name{font-size:28px;font-weight:800;line-height:1.15;color:#1a1a1a;margin-bottom:5px;letter-spacing:-.5px}
+.res-sub{font-size:15px;color:#999}
+.res-card{background:#fff;border:1px solid #e0dbd0;border-radius:16px;padding:17px 19px;margin-bottom:10px}
+.res-card-label{font-size:10px;color:#bbb;letter-spacing:.1em;text-transform:uppercase;margin-bottom:11px;font-weight:600}
+.res-desc{font-size:15px;line-height:1.75;color:#333}
+.traits{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.trait{font-size:13px;background:#f0ede8;color:#666;border-radius:20px;padding:4px 13px;border:1px solid #e8e2d8}
+.dim-row{display:flex;align-items:center;gap:9px;margin-bottom:10px;font-size:12px}
+.dim-l{width:65px;text-align:right;color:#666;font-weight:500}
+.dim-r{width:65px;color:#666;font-weight:500}
+.dim-track{flex:1;height:6px;background:#ece9e4;border-radius:3px}
+.dim-fill{height:6px;border-radius:3px;transition:width .7s ease}
+.compat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.compat-item{background:#f7f5f2;border:1px solid #e0dbd0;border-radius:11px;padding:11px 13px}
+.compat-lbl{font-size:10px;color:#bbb;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px;font-weight:600}
+.compat-val{font-size:13px;font-weight:600;color:#1a1a1a}
+.celeb-val{font-size:16px;font-weight:600;color:#1a1a1a;margin-top:5px}
+.strength-list{list-style:none;margin-top:4px}
+.strength-list li{font-size:14px;color:#444;padding:5px 0;border-bottom:1px solid #f0ede8;line-height:1.5}
+.strength-list li:last-child{border-bottom:none}
+.strength-list li:before{content:"+ ";color:#5580dc;font-weight:700}
+.weak-list li:before{content:"— ";color:#c07040;font-weight:700}
+.action-row{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+.action-btn{flex:1;min-width:88px;background:#fff;border:1px solid #e0dbd0;border-radius:11px;padding:11px 12px;font-size:14px;cursor:pointer;color:#333;transition:background .12s;font-family:inherit;font-weight:500;text-align:center}
+.action-btn:hover{background:#f0ede8}
+.action-btn.primary{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.action-btn.primary:hover{opacity:.84}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;border-radius:24px;padding:11px 22px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:999;white-space:nowrap;font-family:inherit}
+.toast.show{opacity:1}
+footer{text-align:center;font-size:12px;color:#ccc;padding:22px 0;border-top:1px solid #e8e2d8;margin-top:26px;line-height:1.9}
+footer a{color:#ccc;text-decoration:none}
+footer a:hover{color:#aaa}
+@media(max-width:420px){
+  .intro-title{font-size:36px}
+  .type-grid{grid-template-columns:repeat(2,1fr)}
+  .dim-l,.dim-r{width:50px;font-size:11px}
+  .action-btn{font-size:13px;padding:11px 9px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">心型<span class="brand-sub">XinType</span></div>
+  <div class="lang-bar">
+    <button id="btn-zh" class="on" onclick="setLang('zh')">中文</button>
+    <button id="btn-en" onclick="setLang('en')">English</button>
+  </div>
+</header>
+
+<div class="ad-slot">
+  <strong>Advertisement · 广告</strong>
+  批准 AdSense 后在此处放置广告代码 / Place AdSense code here after approval
+</div>
+
+<!-- INTRO -->
+<div class="screen on" id="s-intro">
+  <p class="intro-eyebrow" id="i-eyebrow">大马华人性格测验</p>
+  <h1 class="intro-title">心型</h1>
+  <p class="intro-tagline">XinType · Know Your Heart · 了解你的心</p>
+  <div class="intro-desc" id="i-desc">32道题，16种性格原型。从职场拼劲到生活态度，发现最真实的你。华文 / English 双语，随时切换。</div>
+  <div class="type-grid" id="type-grid"></div>
+  <button class="start-btn" id="i-start" onclick="goQuiz()">开始测验 — 约5分钟</button>
+</div>
+
+<!-- QUIZ -->
+<div class="screen" id="s-q">
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="pf" style="width:0%"></div></div>
+  </div>
+  <div class="q-meta">
+    <span id="qnum">第 1 题，共 32 题</span>
+    <span class="q-cat" id="qcat">社交</span>
+  </div>
+  <p class="q-text" id="qtxt"></p>
+  <div class="opt-list" id="qopts"></div>
+  <div class="nav-row">
+    <button class="back-btn" id="back-btn" onclick="goBack()">&#8592; <span id="back-lbl">上一题</span></button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="s-res">
+  <div class="res-top">
+    <span class="res-code-badge" id="rcode"></span>
+    <span class="res-archetype-badge" id="rarch"></span>
+    <span class="res-icon" id="ricon"></span>
+    <h2 class="res-name" id="rname"></h2>
+    <p class="res-sub" id="rsub"></p>
+  </div>
+  <div class="ad-slot">
+    <strong>Advertisement · 广告</strong>
+    结果页广告位 / Result page ad slot
+  </div>
+  <div class="res-card">
+    <p class="res-card-label" id="rc-about">关于你</p>
+    <p class="res-desc" id="rdesc"></p>
+    <div class="traits" id="rtraits"></div>
+  </div>
+  <div class="res-card">
+    <p class="res-card-label" id="rc-strengths">你的优势</p>
+    <ul class="strength-list" id="rstrengths"></ul>
+  </div>
+  <div class="res-card">
+    <p class="res-card-label" id="rc-weaknesses">需要注意的地方</p>
+    <ul class="strength-list weak-list" id="rweaknesses"></ul>
+  </div>
+  <div class="res-card">
+    <p class="res-card-label" id="rc-dims">维度分析</p>
+    <div id="rdims"></div>
+  </div>
+  <div class="res-card">
+    <p class="res-card-label" id="rc-careers">适合的职业方向</p>
+    <div class="traits" id="rcareers"></div>
+  </div>
+  <div class="res-card">
+    <p class="res-card-label" id="rc-compat">契合 &amp; 互补</p>
+    <div class="compat-grid" id="rcompat"></div>
+  </div>
+  <div class="res-card">
+    <p class="res-card-label" id="rc-celeb">性格相近的大马华人</p>
+    <p class="celeb-val" id="rceleb"></p>
+  </div>
+  <div class="action-row">
+    <button class="action-btn" id="r-share" onclick="shareResult()">分享结果</button>
+    <button class="action-btn" id="r-restart" onclick="restart()">重新测验</button>
+    <button class="action-btn primary" id="r-ask" onclick="askClaude()">深入了解 ↗</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  <p>心型 XinType · 大马华人性格测验 · Made with ❤️ in Malaysia</p>
+  <p><a href="privacy.html">隐私政策 · Privacy Policy</a> &nbsp;·&nbsp; <a href="mailto:hello@xintype.my">联系我们 Contact</a></p>
+</footer>
+</div>
+
+<script>
+var L = "zh";
+var cur = 0;
+var answers = [];
+var resultCode = null;
+var sc = {G:0, D:0, V:0, P:0, L:0, R:0, T:0, S:0};
+for (var _i = 0; _i < 32; _i++) answers.push(null);
+
+var PREVIEW = [
+  {icon:"👔", name:{zh:"老板型",     en:"The Towkay"},        lbl:{zh:"天生领袖",en:"Born Leader"}},
+  {icon:"🚀", name:{zh:"颠覆者",     en:"The Disruptor"},     lbl:{zh:"创新先锋",en:"Innovator"}},
+  {icon:"🌐", name:{zh:"社区领袖",   en:"Community Champ"},   lbl:{zh:"凝聚人心",en:"Connector"}},
+  {icon:"🎉", name:{zh:"节庆灵魂",   en:"Festival Heart"},    lbl:{zh:"暖场之王",en:"Energiser"}},
+  {icon:"📈", name:{zh:"职场猛虎",   en:"Corporate Tiger"},   lbl:{zh:"目标导向",en:"Achiever"}},
+  {icon:"☕", name:{zh:"茶室常客",   en:"Mamak Regular"},     lbl:{zh:"百搭实干",en:"Versatile"}},
+  {icon:"🏠", name:{zh:"街坊支柱",   en:"Neighbourhood Pillar"},lbl:{zh:"社区守护",en:"Nourisher"}},
+  {icon:"🎪", name:{zh:"夜市灵魂",   en:"Pasar Malam Soul"},  lbl:{zh:"活力四射",en:"Livewire"}},
+  {icon:"♟️", name:{zh:"幕后策略家", en:"The Strategist"},    lbl:{zh:"沉稳深谋",en:"Analyst"}},
+  {icon:"🎨", name:{zh:"独立创作人", en:"Indie Creator"},     lbl:{zh:"独树一帜",en:"Maverick"}},
+  {icon:"📚", name:{zh:"旧灵魂",     en:"The Old Soul"},      lbl:{zh:"深思笃行",en:"Philosopher"}},
+  {icon:"🌿", name:{zh:"自由旅人",   en:"The Wanderer"},      lbl:{zh:"随心而行",en:"Dreamer"}},
+  {icon:"🔧", name:{zh:"工匠精神",   en:"The Craftsman"},     lbl:{zh:"精益求精",en:"Perfectionist"}},
+  {icon:"⚓", name:{zh:"稳定之锚",   en:"Steady Hand"},       lbl:{zh:"可靠后盾",en:"Steadfast"}},
+  {icon:"🌊", name:{zh:"忠实派",     en:"The Loyalist"},      lbl:{zh:"坚守初心",en:"Principled"}},
+  {icon:"🦋", name:{zh:"随性灵魂",   en:"Free Spirit"},       lbl:{zh:"真实自在",en:"Authentic"}}
+];
+
+var Qs = [
+  // G/D Social 1-8
+  {zh:"下班后，你最可能用哪种方式放电？",
+   en:"After work, how do you most likely recharge?",
+   cats:{zh:"社交",en:"Social"}, opts:[
+   {zh:"约朋友去mamak续摊，越夜越精神", en:"Head to mamak with friends — you get more energetic as the night goes on", d:"G"},
+   {zh:"参加聚会或活动，和人互动让你充实", en:"Join a gathering or event — interacting with people fills you up", d:"G"},
+   {zh:"回家陪家人或伴侣，舒适的陪伴就够了", en:"Go home to family or partner — comfortable company is enough", d:"D"},
+   {zh:"一个人待在房间，独处对你来说是必须的", en:"Alone in your room — solo time is non-negotiable for you", d:"D"}]},
+
+  {zh:"你参加一个认识人不多的婚宴。你会……",
+   en:"You're at a wedding banquet where you barely know anyone. You…",
+   cats:{zh:"社交",en:"Social"}, opts:[
+   {zh:"主动搭话，结束时已认识一圈新朋友", en:"Initiate conversations — you leave with a whole new circle of friends", d:"G"},
+   {zh:"跟认识的人聊，偶尔也跟陌生人打招呼", en:"Chat with familiar faces, occasionally engage with strangers", d:"G"},
+   {zh:"跟自己认识的人待在一起，不主动搭讪", en:"Stick with people you know — no need to initiate with strangers", d:"D"},
+   {zh:"数着时间什么时候可以礼貌地回家", en:"Quietly counting down until you can politely head home", d:"D"}]},
+
+  {zh:"你心目中理想的周末是……",
+   en:"Your ideal weekend looks like…",
+   cats:{zh:"社交",en:"Social"}, opts:[
+   {zh:"约满人，从早到晚都有活动", en:"Full schedule — plans from morning to night with people", d:"G"},
+   {zh:"有两三个聚会，也留时间和好友喝茶聊天", en:"A couple of gatherings plus coffee catch-ups with close friends", d:"G"},
+   {zh:"一两件事就好，其余时间在家放松", en:"One or two things out — rest of the time relaxing at home", d:"D"},
+   {zh:"谢绝所有邀约，一个人宅在家才是享受", en:"Decline all invites — staying home alone is the real treat", d:"D"}]},
+
+  {zh:"你更喜欢哪种工作或合作方式？",
+   en:"Which work or collaboration style suits you best?",
+   cats:{zh:"社交",en:"Social"}, opts:[
+   {zh:"大家一起brainstorm，人多力量大", en:"Group brainstorming — the more people, the better the energy", d:"G"},
+   {zh:"有团队讨论，但最终由我来主导和决策", en:"Team discussion as input, but you lead and make the final call", d:"G"},
+   {zh:"独自规划，必要时才咨询别人意见", en:"Plan independently — only consult others when truly necessary", d:"D"},
+   {zh:"完全独立完成，不喜欢太多人介入", en:"Fully solo — you dislike group dynamics and too many cooks", d:"D"}]},
+
+  {zh:"你在社交媒体上的风格是……",
+   en:"Your social media style is…",
+   cats:{zh:"社交",en:"Social"}, opts:[
+   {zh:"经常发帖，爱分享生活的点点滴滴", en:"Post often — you freely and happily share your daily life", d:"G"},
+   {zh:"偶尔分享，也会积极和朋友评论互动", en:"Share occasionally and actively engage with others' posts", d:"G"},
+   {zh:"主要是潜水，看多过发，很少主动出现", en:"Mostly lurk — you consume much more than you post", d:"D"},
+   {zh:"几乎不用，或只在家庭群组才会出现", en:"Rarely use it — only present in family group chats", d:"D"}]},
+
+  {zh:"刚认识的人问你做什么工作的，你……",
+   en:"Someone you just met asks what you do for work. You…",
+   cats:{zh:"社交",en:"Social"}, opts:[
+   {zh:"兴奋地分享，话题展开后完全停不下来", en:"Enthusiastically share everything — the conversation just flows", d:"G"},
+   {zh:"简单介绍自己，对方有兴趣才继续聊", en:"Give a brief intro and go deeper only if they seem genuinely interested", d:"G"},
+   {zh:"简短回答，顺势把话题转回对方身上", en:"Answer briefly then redirect the conversation back to them", d:"D"},
+   {zh:"给最短的答案，心里希望对话尽快结束", en:"Give the shortest possible answer — hoping the conversation wraps up soon", d:"D"}]},
+
+  {zh:"农历新年拜年时，你通常是……",
+   en:"At CNY open houses and family gatherings, you usually…",
+   cats:{zh:"社交",en:"Social"}, opts:[
+   {zh:"全场走动，拜年拜遍每一桌每一个人", en:"Work the whole room — greet every single table and every person", d:"G"},
+   {zh:"认识的人都见到了，也顺便认识几个新朋友", en:"Catch up with everyone you know and make a few new friends too", d:"G"},
+   {zh:"坐定一桌，和熟悉的亲友好好聊就够了", en:"Stay at one table — chatting with familiar faces is perfectly enough", d:"D"},
+   {zh:"吃完就找合适的借口先行告辞", en:"Finish eating and find a polite reason to leave early", d:"D"}]},
+
+  {zh:"你有烦恼或遇到难题时，通常会……",
+   en:"When something is bothering you or you face a tough problem, you usually…",
+   cats:{zh:"社交",en:"Social"}, opts:[
+   {zh:"马上找朋友倾诉，说出来才舒服", en:"Immediately reach out to friends — talking it out is how you process", d:"G"},
+   {zh:"找一两个信任的人聊聊，听听他们的看法", en:"Open up to one or two trusted people and hear their perspective", d:"G"},
+   {zh:"自己先消化清楚，必要时才开口", en:"Sit with it alone first — you only speak up when truly necessary", d:"D"},
+   {zh:"一个人独自处理，不喜欢把负担带给别人", en:"Handle it entirely yourself — you hate feeling like a burden to others", d:"D"}]},
+
+  // V/P Thinking 9-16
+  {zh:"评估一个生意或工作机会时，你最先想到的是……",
+   en:"When evaluating a business or career opportunity, you first think about…",
+   cats:{zh:"思维",en:"Thinking"}, opts:[
+   {zh:"这个行业十年后会去哪里，长远潜力有多大", en:"Where this industry will be in 10 years and the long-term upside", d:"V"},
+   {zh:"它的增长空间、市场定位和竞争优势", en:"Its growth potential, market positioning, and competitive advantage", d:"V"},
+   {zh:"回本期、利润率和现金流能不能撑住", en:"Payback period, profit margin, and whether cash flow is sustainable", d:"P"},
+   {zh:"具体的执行步骤和落地所需的资源", en:"The specific execution steps and the resources needed to make it happen", d:"P"}]},
+
+  {zh:"你偏好哪种学习和吸收新知识的方式？",
+   en:"Which learning and knowledge-absorption style fits you best?",
+   cats:{zh:"思维",en:"Thinking"}, opts:[
+   {zh:"先理解大原则和背后的逻辑框架，再慢慢看细节", en:"Understand the big principles and underlying logic first, then details", d:"V"},
+   {zh:"了解大概方向，边做边探索和填充细节", en:"Get the overall direction, then explore and fill in details as you go", d:"V"},
+   {zh:"给我步骤、例子和实操方法，边做边学最有效", en:"Give me steps, examples, and hands-on methods — learning by doing works best", d:"P"},
+   {zh:"一步一步来，先把基础掌握扎实再进阶", en:"Step by step — master the foundations solidly before moving forward", d:"P"}]},
+
+  {zh:"你倾向于读哪一类书或内容？",
+   en:"What kind of books or content do you gravitate toward?",
+   cats:{zh:"思维",en:"Thinking"}, opts:[
+   {zh:"哲学、大历史、传记或改变思维的思想类", en:"Philosophy, big history, biography, or mind-expanding ideas", d:"V"},
+   {zh:"行业趋势、战略分析或关于未来的预测", en:"Industry trends, strategic analysis, or forecasts about the future", d:"V"},
+   {zh:"教你具体技能和实操方法的实用类书籍", en:"Practical books that teach concrete, applicable skills and methods", d:"P"},
+   {zh:"工具书、教程或有清晰步骤和案例的指南", en:"Reference books, tutorials, or guides with clear steps and real examples", d:"P"}]},
+
+  {zh:"朋友考虑是否辞职出来创业，来问你的看法，你会先问……",
+   en:"A friend is considering quitting their job to start a business and asks your opinion. You first ask…",
+   cats:{zh:"思维",en:"Thinking"}, opts:[
+   {zh:"你真正的梦想是什么？这件事值不值得你去追？", en:"What is your real dream? Is this truly something worth pursuing?", d:"V"},
+   {zh:"这个行业的趋势如何？长远来看有没有潜力？", en:"What are the industry trends? Does this have genuine long-term potential?", d:"V"},
+   {zh:"你现在存了多少钱？如果失败了，退路是什么？", en:"How much savings do you have? What is your fallback if it does not work?", d:"P"},
+   {zh:"先给我看你的商业计划书，我们来仔细看看", en:"Show me your business plan first — I want to go through it carefully", d:"P"}]},
+
+  {zh:"如果你有一笔闲钱，你最可能怎么处理？",
+   en:"If you had extra money to invest, you'd most likely…",
+   cats:{zh:"思维",en:"Thinking"}, opts:[
+   {zh:"押注未来趋势或新兴行业，愿意长期持有等待结果", en:"Bet on future trends or emerging sectors and hold long-term", d:"V"},
+   {zh:"选增长潜力高的资产，接受波动换取更高回报", en:"Choose high-growth assets, accept volatility for higher returns", d:"V"},
+   {zh:"稳健为主，股息股、房产或定存，先求不亏", en:"Stay conservative — dividend stocks, property, or fixed deposits first", d:"P"},
+   {zh:"详细研究基本面和财务数据，确认才出手", en:"Research thoroughly — only invest after studying all the fundamentals", d:"P"}]},
+
+  {zh:"你帮朋友规划一次旅行，你的做法是……",
+   en:"When planning a trip for yourself or friends, you…",
+   cats:{zh:"思维",en:"Thinking"}, opts:[
+   {zh:"先定好旅行主题和整体感觉，细节之后再补", en:"Decide the trip theme and overall vibe first — details can follow", d:"V"},
+   {zh:"大概知道目的地和主要想法，留空间临场发挥", en:"Know the destination and main ideas, leave plenty of room to improvise", d:"V"},
+   {zh:"行程、酒店和交通全部落实好才安心", en:"Fully confirm itinerary, hotels, and transport before feeling settled", d:"P"},
+   {zh:"做完整攻略，每天每个时段都有安排", en:"Do thorough research — every day and time slot planned and ready", d:"P"}]},
+
+  {zh:"朋友提出一个你从未听说过的新点子，你的第一反应是……",
+   en:"A friend proposes a completely new idea you've never heard of. Your first reaction is…",
+   cats:{zh:"思维",en:"Thinking"}, opts:[
+   {zh:"兴奋，立刻开始想象这个点子所有可能的应用和发展", en:"Excitement — you immediately imagine all the possible applications and directions", d:"V"},
+   {zh:"好奇，开始思考这个点子在更大格局里的位置和意义", en:"Curiosity — you start thinking about where this fits in the bigger picture", d:"V"},
+   {zh:"谨慎，脑中马上浮现执行难度和现实中的障碍", en:"Caution — your mind immediately goes to execution difficulty and real obstacles", d:"P"},
+   {zh:"实际，开口就问他计划怎么做、要多少时间和多少钱", en:"Practicality — you ask how they plan to execute, the timeline, and the cost", d:"P"}]},
+
+  {zh:"你规划自己未来五年的事业发展，你的方式是……",
+   en:"When thinking about your own career development over the next five years, you…",
+   cats:{zh:"思维",en:"Thinking"}, opts:[
+   {zh:"先想清楚自己想成为什么样的人、想创造什么价值", en:"First get clear on who you want to become and what value you want to create", d:"V"},
+   {zh:"研究行业走势，找到未来最有机会的方向去布局", en:"Study industry trends and position yourself toward the highest-opportunity direction", d:"V"},
+   {zh:"列出具体的技能目标和可量化的升职里程碑", en:"List specific skills to acquire and concrete, measurable career milestones", d:"P"},
+   {zh:"专注眼前的工作表现，一步一个脚印建立实力", en:"Focus on performing well now and build your track record step by step", d:"P"}]},
+
+  // L/R Deciding 17-24
+  {zh:"两个好朋友闹矛盾来找你评理，你……",
+   en:"Two close friends are in conflict and both want your opinion. You…",
+   cats:{zh:"决策",en:"Deciding"}, opts:[
+   {zh:"认真分析谁更有道理，然后直接说出你的立场", en:"Carefully analyse who has the stronger argument and clearly state your view", d:"L"},
+   {zh:"尽量保持中立，给出基于事实的客观建议", en:"Stay as neutral as possible and give fact-based, objective advice", d:"L"},
+   {zh:"先安慰双方的情绪，再慢慢帮他们沟通和和解", en:"Comfort both sides first to settle emotions, then help them communicate", d:"R"},
+   {zh:"自然而然地偏向情绪受伤比较大的那一方", en:"Naturally lean toward whoever seems the most emotionally hurt", d:"R"}]},
+
+  {zh:"同事在办公室里突然哭起来。你……",
+   en:"A colleague unexpectedly bursts into tears at the office. You…",
+   cats:{zh:"决策",en:"Deciding"}, opts:[
+   {zh:"给他们一点空间，等情绪稳定后再理性讨论问题", en:"Give them space — address the issue calmly once emotions have settled", d:"L"},
+   {zh:"问清楚发生了什么，帮他们理性分析情况和出路", en:"Ask what happened and help them rationally analyse the situation and options", d:"L"},
+   {zh:"立刻走过去陪着他们，什么都不说也没关系", en:"Go over immediately — just being present by their side is what matters most", d:"R"},
+   {zh:"帮他们倒杯水，让他们把话说完再才开口", en:"Get them water, stay quiet, and let them talk it all out before you say anything", d:"R"}]},
+
+  {zh:"你在两个候选人之间做招聘决定时……",
+   en:"When making a hiring decision between two candidates…",
+   cats:{zh:"决策",en:"Deciding"}, opts:[
+   {zh:"选客观上资历和能力更强的那一个", en:"Choose the one who is objectively stronger in experience and capability", d:"L"},
+   {zh:"参考测评结果、面试表现和量化数据来做决定", en:"Rely on assessment results, interview performance, and measurable data", d:"L"},
+   {zh:"能力之外，也把跟团队文化的契合度放进考量", en:"Beyond skills, also seriously factor in cultural fit with the existing team", d:"R"},
+   {zh:"跟着直觉走，感觉哪个人更能融入团队就选谁", en:"Trust your gut — go with whoever feels like the better team fit", d:"R"}]},
+
+  {zh:"公司推出了一个你认为有问题的新政策。你……",
+   en:"Your company rolls out a new policy you think is problematic. You…",
+   cats:{zh:"决策",en:"Deciding"}, opts:[
+   {zh:"如果数据和逻辑支持这个决定，就理性地接受", en:"If data and logic support the decision, you accept it rationally", d:"L"},
+   {zh:"分析利弊得失，再决定值不值得提出异议", en:"Analyse the pros and cons carefully before deciding whether to push back", d:"L"},
+   {zh:"先观察同事的反应，了解大家的感受和情绪", en:"First gauge how colleagues are reacting and understand how everyone feels", d:"R"},
+   {zh:"担心对团队士气的影响，想站出来替大家发声", en:"Worry about the impact on team morale and feel compelled to speak up for everyone", d:"R"}]},
+
+  {zh:"你的工作成果被上司严厉批评。你……",
+   en:"Your work is harshly criticised by your boss. You…",
+   cats:{zh:"决策",en:"Deciding"}, opts:[
+   {zh:"冷静地筛选反馈，找出其中真正有用的部分", en:"Calmly sift through the feedback and extract what is genuinely useful", d:"L"},
+   {zh:"心里可能有点不舒服，但会理性回应并做出改进", en:"Might sting inside but you respond rationally and focus on improving", d:"L"},
+   {zh:"需要一点时间消化情绪，才能恢复正常运作", en:"Need some time to process the emotions before you can function normally again", d:"R"},
+   {zh:"很受伤，需要找人倾诉一下才能慢慢好受", en:"Feel genuinely hurt — need to talk it out with someone before you can move on", d:"R"}]},
+
+  {zh:"面对人生的重大决定，例如换工作或换城市，你……",
+   en:"When facing a major life decision like a career change or moving to a new city, you…",
+   cats:{zh:"决策",en:"Deciding"}, opts:[
+   {zh:"做表格列出利弊，让数据和事实来引导决定", en:"Build a pros and cons list — let data and facts guide the decision", d:"L"},
+   {zh:"广泛调查和研究，然后理性地权衡各个选项", en:"Research extensively then rationally weigh each option against each other", d:"L"},
+   {zh:"认真考虑这个决定会如何影响身边重要的人", en:"Seriously consider how the decision will affect the people important to you", d:"R"},
+   {zh:"跟着心走，感觉上对的方向就是正确的方向", en:"Follow your heart — if something feels right, it probably is right", d:"R"}]},
+
+  {zh:"朋友请你诚实评价一个你认为有明显缺陷的生意想法……",
+   en:"A friend asks for your honest evaluation of a business idea you think has clear flaws…",
+   cats:{zh:"决策",en:"Deciding"}, opts:[
+   {zh:"直接、清楚地说出你看到的问题，这才是真正帮朋友", en:"Directly and clearly point out the problems — that is the real way to help", d:"L"},
+   {zh:"给出客观分析，逐一列出风险点和需要解决的挑战", en:"Give objective analysis and list out the risks and challenges one by one", d:"L"},
+   {zh:"先肯定他付出的心思和努力，再温和地提出你的顾虑", en:"First affirm the effort and thought they've put in, then gently raise concerns", d:"R"},
+   {zh:"担心说重了会伤感情，正面的话自然说得多一些", en:"Worry about damaging the friendship — you naturally lean toward saying more positive things", d:"R"}]},
+
+  {zh:"和朋友一起看一部非常催泪的电影时，你……",
+   en:"Watching a deeply emotional tearjerker film with friends, you…",
+   cats:{zh:"决策",en:"Deciding"}, opts:[
+   {zh:"基本上不会掉眼泪，毕竟这只是虚构的故事", en:"Basically do not cry — after all, it is just a fictional story", d:"L"},
+   {zh:"内心确实有感触，但通常不会在外表上表露出来", en:"Feel it genuinely inside but generally do not show it on the outside", d:"L"},
+   {zh:"眼眶会红，虽然努力忍住，但不一定每次都忍得住", en:"Eyes get red — you try to hold it in but do not always succeed", d:"R"},
+   {zh:"完全不掩饰，哭了就哭，没什么好不好意思的", en:"Do not hide it at all — if you cry, you cry, and there is no shame in that", d:"R"}]},
+
+  // T/S Lifestyle 25-32
+  {zh:"你手机里的日历用起来是……",
+   en:"Your phone calendar looks like…",
+   cats:{zh:"生活",en:"Lifestyle"}, opts:[
+   {zh:"满满当当，重要和不重要的事都记得清清楚楚", en:"Packed full — important and even not-so-important things are all logged", d:"T"},
+   {zh:"主要的事项都有记下来，重要的约都有规划", en:"Main items are all logged — all important commitments are planned out", d:"T"},
+   {zh:"只记下几个实在不能忘的约，其他的看情况", en:"Only the truly unmissable appointments — everything else is flexible", d:"S"},
+   {zh:"什么日历？脑袋记得住的，不需要另外记录", en:"What calendar? If your brain can remember it, no need to write it down", d:"S"}]},
+
+  {zh:"一个项目的截止日期在下个月，你……",
+   en:"A project deadline is a month away. You…",
+   cats:{zh:"生活",en:"Lifestyle"}, opts:[
+   {zh:"第一天就把任务全部分解，每周设好进度目标", en:"Break everything down on day one with clear weekly milestones set", d:"T"},
+   {zh:"提早开始，你不喜欢最后关头那种赶工的压力", en:"Start early — you genuinely cannot stand the stress of last-minute rushing", d:"T"},
+   {zh:"开头先做一部分，临近截止日期才切换到全速", en:"Do some work upfront, then switch to full speed as the deadline approaches", d:"S"},
+   {zh:"压力下才来灵感，最后几天才真正进入状态爆发", en:"Pressure unlocks your best work — the final days are when you truly shine", d:"S"}]},
+
+  {zh:"公司有一个紧急项目，需要你在下班后加班完成。你……",
+   en:"There is an urgent project at work requiring you to stay late. You…",
+   cats:{zh:"生活",en:"Lifestyle"}, opts:[
+   {zh:"立刻重新安排今晚其他事项，专心把任务完成", en:"Immediately reorganise everything else tonight and focus on finishing the task", d:"T"},
+   {zh:"有点无奈，但会尽快调整节奏把事情做好", en:"A little frustrated, but you adjust your pace and get it done efficiently", d:"T"},
+   {zh:"先看看工作量，随机应变决定怎么分配今晚时间", en:"Assess the workload and figure out how to split tonight's time as you go", d:"S"},
+   {zh:"都说了随机应变，到时候再说，先看情况", en:"Just go with the flow — you will figure it out when you get there", d:"S"}]},
+
+  {zh:"朋友在约好出发前两小时突然取消了聚会。你……",
+   en:"A friend suddenly cancels plans 2 hours before you were meant to meet. You…",
+   cats:{zh:"生活",en:"Lifestyle"}, opts:[
+   {zh:"有点不满，因为我已经把今晚的时间完全排好了", en:"A bit annoyed — you had your whole evening planned around this", d:"T"},
+   {zh:"能理解，但希望下次能早一点通知，好让我重新安排", en:"You understand, but hope they will give earlier notice next time so you can adjust", d:"T"},
+   {zh:"没问题，改天再约！突然多出来的时间刚好可以用", en:"No problem at all — reschedule soon and enjoy the unexpected free time", d:"S"},
+   {zh:"意外自由了反而有点开心，临时找点好玩的事做", en:"Honestly a little relieved — now you can find something fun and spontaneous to do", d:"S"}]},
+
+  {zh:"出门旅行时，你的打包方式是……",
+   en:"When packing for a trip, you…",
+   cats:{zh:"生活",en:"Lifestyle"}, opts:[
+   {zh:"出发前一周就开始列清单，出发前一天全部收拾妥当", en:"Start a packing list a week out — everything fully packed the night before departure", d:"T"},
+   {zh:"两三天前开始，有清单但整体态度比较从容", en:"Start two to three days ahead — have a list but keep the whole process relaxed", d:"T"},
+   {zh:"出发前一晚才开始收拾，差不多就好了", en:"Start packing the night before — close enough is good enough", d:"S"},
+   {zh:"出发当天早上随手拿拿，带了多少就多少", en:"Throw things in the bag the morning you leave — whatever fits, goes", d:"S"}]},
+
+  {zh:"你的工作桌或卧室通常是……",
+   en:"Your workspace or bedroom usually looks like…",
+   cats:{zh:"生活",en:"Lifestyle"}, opts:[
+   {zh:"一切都有固定的位置，整齐有序，非常有条理", en:"Everything has its designated place — neat, orderly, and well-organised", d:"T"},
+   {zh:"整体保持整洁，偶尔有点乱但会主动收拾", en:"Generally tidy — occasionally messy but you actively clean it up", d:"T"},
+   {zh:"看起来乱，但我自己知道每样东西在哪里", en:"Looks messy to others, but you know exactly where everything is", d:"S"},
+   {zh:"乱才是有创意和生命力的证明，整理是浪费时间", en:"Mess is proof of creativity and life — tidying feels like a waste of time", d:"S"}]},
+
+  {zh:"你如何看待自己的日常作息和生活习惯？",
+   en:"How would you describe your daily routines and life habits?",
+   cats:{zh:"生活",en:"Lifestyle"}, opts:[
+   {zh:"我有固定的作息和习惯，规律让我感到安心和高效", en:"I have fixed routines and habits — regularity gives me security and efficiency", d:"T"},
+   {zh:"大方向有规律，但细节上有弹性，会因情况调整", en:"Regular in the big things but flexible in the details — I adjust as needed", d:"T"},
+   {zh:"习惯会因当时的心情和状态而变，弹性对我来说很重要", en:"My habits shift with my mood and energy — flexibility matters a lot to me", d:"S"},
+   {zh:"我不喜欢固定程式，每天不一样才有生气", en:"I do not like fixed routines — variety and spontaneity keep life feeling alive", d:"S"}]},
+
+  {zh:"假期里突然多出一天空档。你……",
+   en:"You unexpectedly have a completely free day off during a holiday. You…",
+   cats:{zh:"生活",en:"Lifestyle"}, opts:[
+   {zh:"马上开始想怎么好好利用这一天，不想浪费", en:"Immediately start thinking how to make the most of this day — no wasting it", d:"T"},
+   {zh:"大概想好想做什么，把大方向定下来再出发", en:"Have a rough idea of what you want to do and set a general direction", d:"T"},
+   {zh:"完全没有计划，看当天的状态和心情再说", en:"Zero plan — you will decide entirely based on how you feel when you wake up", d:"S"},
+   {zh:"发呆放空或躺着什么都不做，对我来说也是享受", en:"Spacing out, lying around doing nothing — that counts as a perfectly good day to you", d:"S"}]},
+];
+
+var T = {
+  GVLT:{
+    icon:"👔",
+    name:{zh:"老板型",en:"The Towkay"},
+    sub:{zh:"天生的领袖，从来不需要头衔证明自己",en:"Born to lead — never needed a title to prove it"},
+    desc:{zh:"你是那种走进任何场合都自带气场的人。你有清晰的大局观，能在混乱中找到方向，还有一种让别人心甘情愿跟着走的能力。你不只是有想法——你知道怎么把想法变成真实的东西。大马这片土地需要更多像你这样的人：敢想、敢做、敢带人往前走。",
+          en:"You are the kind of person who commands a room without trying. You see the big picture clearly, find direction in chaos, and have a rare ability to make people genuinely want to follow. You do not just have ideas — you know how to turn them into something real. Malaysia needs more people like you: bold enough to dream, capable enough to execute, and magnetic enough to bring others along."},
+    traits:{zh:["天生领导力","战略眼光","有魄力","果断","善于激励人"],en:["Natural leader","Strategic vision","Bold","Decisive","Inspiring"]},
+    strengths:{zh:["能在压力下保持冷静并做出决断","天生擅长影响和激励身边的人","目标明确，执行力强","有大局观，不容易被细节困住"],en:["Stay calm and decisive under pressure","Naturally influence and motivate people around you","Clear goals and strong execution","See the big picture without getting stuck in details"]},
+    weaknesses:{zh:["有时候对别人的期望太高，容易让人有压力","节奏太快，可能忽略需要更多时间的人","偶尔会忘记倾听，因为脑子已经想到三步后"],en:["Sometimes set expectations too high — can pressure others","Move fast and may leave slower-paced people behind","Occasionally forget to listen because your mind is already three steps ahead"]},
+    careers:{zh:["创业家","高管","企业战略","投资","销售总监"],en:["Entrepreneur","C-Suite Executive","Corporate Strategy","Investment","Sales Director"]},
+    celeb:"郭鹤年 Robert Kuok",
+    match:{zh:["最佳契合: 随性灵魂","良好互补: 工匠精神"],en:["Best match: Free Spirit","Good complement: The Craftsman"]},
+    dims:[72,62,68,72]},
+
+  GVLS:{
+    icon:"🚀",
+    name:{zh:"颠覆者",en:"The Disruptor"},
+    sub:{zh:"用新方法打破旧格局",en:"Breaking old moulds with bold new thinking"},
+    desc:{zh:"你看世界的方式和大多数人不一样。你看到的不是现在的样子，而是它应该有的样子。你充满能量、行动迅速，脑子里永远有新想法在冒泡。你不害怕失败，你只怕没有尝试过。这种敢闯的精神，配上你对未来的洞察，是你最大的武器。",
+          en:"You see the world differently from most people. You do not see what it is — you see what it could be. Full of energy, fast-moving, with ideas constantly bubbling in your mind. You are not afraid of failure — you are only afraid of not having tried. That boldness, combined with your forward-looking instincts, is your greatest asset."},
+    traits:{zh:["创新思维","行动力强","不怕失败","充满能量","看得远"],en:["Innovative thinker","Strong bias to action","Unafraid of failure","High energy","Forward-looking"]},
+    strengths:{zh:["能快速把握和行动于新兴机会","天生的创新者，不受传统框架限制","自我驱动，不需要外部动力","能把别人看不到的点连接起来"],en:["Quickly spot and act on emerging opportunities","Natural innovator, unconstrained by traditional frameworks","Self-driven — you do not need external motivation","Connect dots that others simply cannot see"]},
+    weaknesses:{zh:["有时候想法跑太快，执行没有跟上","可能对「慢」的人或过程缺少耐心","同时进行太多项目，容易分散"],en:["Ideas sometimes outrun execution","Can be impatient with slower people or processes","Juggle too many projects at once — energy gets scattered"]},
+    careers:{zh:["科技创业","产品开发","创投","数字营销","商业模式设计"],en:["Tech Startup","Product Development","Venture Capital","Digital Marketing","Business Model Innovation"]},
+    celeb:"黄明志 Namewee",
+    match:{zh:["最佳契合: 忠实派","良好互补: 旧灵魂"],en:["Best match: The Loyalist","Good complement: The Old Soul"]},
+    dims:[72,62,68,28]},
+
+  GVRT:{
+    icon:"🌐",
+    name:{zh:"社区领袖",en:"Community Champion"},
+    sub:{zh:"把人和人连在一起，是你最大的天赋",en:"Connecting people is your greatest gift"},
+    desc:{zh:"你是那种进入任何群体都能让氛围变得更好的人。你天生看到每个人身上的价值，热爱建立有意义的连接，而且有种罕见的能力——让背景完全不同的人也能找到共鸣。你的影响力不是来自权位，而是来自你真心关怀每个人的方式。",
+          en:"You are the kind of person whose presence makes any group feel warmer and more connected. You naturally see the value in every person, love building meaningful connections, and have a rare ability to make people from very different backgrounds find common ground. Your influence does not come from a position — it comes from how genuinely you care."},
+    traits:{zh:["凝聚人心","有远见","同理心强","善于沟通","包容多元"],en:["People-unifier","Visionary","Deeply empathetic","Strong communicator","Embraces diversity"]},
+    strengths:{zh:["能让原本没有关系的人产生连接","有罕见的同理心，让人感到被真心理解","善于建立长期、真实的关系","能把一群人凝聚成一个真正的团队"],en:["Create connections between people who would never have met otherwise","Rare empathy that makes others feel genuinely understood","Build long-term, authentic relationships","Turn a group of individuals into a real team"]},
+    weaknesses:{zh:["有时候把别人的需求放在自己的需求前面","难以处理冲突，会避免破坏和谐","照顾太多人，可能忽略了自己"],en:["Sometimes prioritise others' needs above your own","Struggle with conflict — tend to avoid anything that disrupts harmony","Take care of so many people that you sometimes neglect yourself"]},
+    careers:{zh:["非营利机构","社区发展","人力资源","公关传播","教育领域"],en:["Non-profit Leadership","Community Development","Human Resources","Public Relations","Education"]},
+    celeb:"杨紫琼 Michelle Yeoh",
+    match:{zh:["最佳契合: 稳定之锚","良好互补: 独立创作人"],en:["Best match: Steady Hand","Good complement: Indie Creator"]},
+    dims:[72,62,32,72]},
+
+  GVRS:{
+    icon:"🎉",
+    name:{zh:"节庆灵魂",en:"Festival Heart"},
+    sub:{zh:"你走进去，气氛就活了",en:"The moment you arrive, the energy shifts"},
+    desc:{zh:"你是那种让任何聚会都变得更有生气的人。不是因为你刻意表演，而是因为你真心喜欢和人在一起，享受当下，并且有种神奇的能力让身边每个人都感到被看见。你活在当下，随性而温暖，人们在你身边总是觉得放松和被接受。",
+          en:"You are the person who makes every gathering feel more alive — not because you perform, but because you genuinely love being with people, enjoy the present moment, and have a magical way of making everyone around you feel seen. You live in the now, warm and spontaneous, and people always feel relaxed and accepted around you."},
+    traits:{zh:["活在当下","随性开朗","温暖包容","充满感染力","善于暖场"],en:["Present-moment person","Spontaneous and upbeat","Warm and accepting","Contagiously energetic","Natural icebreaker"]},
+    strengths:{zh:["能快速融入任何陌生的社交场合","让别人在你身边感到轻松和被接受","能发现并制造属于当下的美好瞬间","用温暖打破隔阂，让不同的人自然走在一起"],en:["Blend into any social setting with ease and speed","Make others feel immediately at ease and accepted","Notice and create beautiful moments in the present","Use warmth to bridge gaps between very different people"]},
+    weaknesses:{zh:["重视当下，有时候会忽略长远规划","可能为了维持气氛而压抑自己真实的感受","对结构和规律的抵触，可能在需要纪律时吃亏"],en:["Value the present so much that long-term planning gets neglected","May suppress your real feelings to keep the vibe positive","Resistance to structure can cost you when discipline is needed"]},
+    careers:{zh:["活动策划","市场营销","旅游业","培训师","社交媒体创作"],en:["Event Planning","Marketing","Tourism Industry","Trainer or Facilitator","Social Media Creator"]},
+    celeb:"戴佩妮 Penny Tai",
+    match:{zh:["最佳契合: 工匠精神","良好互补: 幕后策略家"],en:["Best match: The Craftsman","Good complement: The Strategist"]},
+    dims:[72,62,32,28]},
+
+  GPLT:{
+    icon:"📈",
+    name:{zh:"职场猛虎",en:"Corporate Tiger"},
+    sub:{zh:"目标导向，实力说话",en:"Goal-driven and letting results do the talking"},
+    desc:{zh:"你是那种在职场上让人看得见的人。你有清晰的目标，扎实的执行力，而且做事讲求效率和逻辑。你不靠关系，靠实力。你知道自己想要什么，也知道怎么一步一步去拿到它。在大马的职场里，你是那种会让老板记得住、让同事佩服的存在。",
+          en:"You are the kind of person who gets noticed at work — not because of politics, but because of results. You have clear goals, solid execution, and a strong preference for efficiency and logic. You know what you want and you know exactly how to go get it, step by step. In Malaysia's competitive workplace, you are the one managers remember and colleagues quietly respect."},
+    traits:{zh:["目标导向","执行力强","逻辑清晰","高效率","自律"],en:["Goal-oriented","Strong executor","Logical and clear-headed","Highly efficient","Self-disciplined"]},
+    strengths:{zh:["能把大目标分解成可执行的具体行动","在有竞争压力的环境里反而表现更好","做事可靠，言出必行，说到做到","善于找到最有效率的路径达成结果"],en:["Break big goals into concrete, executable actions","Perform even better when the pressure and competition are real","Reliable — you say what you will do and then do it","Find the most efficient path to achieve any outcome"]},
+    weaknesses:{zh:["有时候太专注目标，忽略了过程中的人","工作和生活的边界可能比较模糊","难以接受低效率，对拖拉的人容易没耐心"],en:["Sometimes so focused on goals that you overlook the people in the process","Work-life boundaries can get blurry — work tends to creep in","Low tolerance for inefficiency — impatient with people who procrastinate"]},
+    careers:{zh:["企业管理","金融分析","咨询顾问","法律","会计与财务"],en:["Corporate Management","Financial Analysis","Management Consulting","Law","Accounting and Finance"]},
+    celeb:"叶蕙芬 Hannah Yeoh",
+    match:{zh:["最佳契合: 自由旅人","良好互补: 节庆灵魂"],en:["Best match: The Wanderer","Good complement: Festival Heart"]},
+    dims:[72,40,68,72]},
+
+  GPLS:{
+    icon:"☕",
+    name:{zh:"茶室常客",en:"Mamak Regular"},
+    sub:{zh:"什么人都聊得来，什么事都能搞定",en:"Gets along with everyone, gets things done"},
+    desc:{zh:"你是那种在任何环境都能如鱼得水的人。你能和老板谈判，也能和工友闲聊，能在高压环境下冷静，也能在轻松场合带动气氛。你不需要太多规则和框架，因为你有足够的灵活度和实际判断力应对任何情况。你是每个团队都需要的那种万能的人。",
+          en:"You are the person who thrives in any environment. You can negotiate with the boss, chat with the cleaner, stay calm under pressure, and energise a relaxed setting. You do not need a lot of rules or frameworks — your flexibility and practical judgment handle any situation. You are the all-rounder every team desperately needs but rarely finds."},
+    traits:{zh:["超强适应力","实用主义","社交灵活","处变不惊","接地气"],en:["Highly adaptable","Pragmatic","Socially flexible","Unflappable","Down-to-earth"]},
+    strengths:{zh:["在任何环境和任何人都能找到共同点","面对突发情况能快速找到实际的解决方案","不需要理想状态，在资源有限的情况下也能发挥","是团队里真正的万金油，哪里需要补哪里"],en:["Find common ground with anyone in any setting","Quickly find practical solutions when things go sideways","Do not need ideal conditions — you perform well even with limited resources","The true team all-rounder — you fill whatever gap needs filling"]},
+    weaknesses:{zh:["因为什么都能做，容易被分配太多任务","有时候没有一个最鲜明的个人定位和专长","对太多不同方向同时说好，可能导致精力分散"],en:["Because you can do everything, you risk being overloaded","Sometimes lack a clear personal brand or standout specialty","Saying yes to too many directions at once can spread you thin"]},
+    careers:{zh:["业务发展","运营管理","销售","项目统筹","客户成功"],en:["Business Development","Operations Management","Sales","Project Coordination","Customer Success"]},
+    celeb:"阿牛 Ah Niu",
+    match:{zh:["最佳契合: 旧灵魂","良好互补: 社区领袖"],en:["Best match: The Old Soul","Good complement: Community Champion"]},
+    dims:[72,40,68,28]},
+
+  GPRT:{
+    icon:"🏠",
+    name:{zh:"街坊支柱",en:"Neighbourhood Pillar"},
+    sub:{zh:"不声不响，却是最多人需要的那个人",en:"Quiet, steady, and the person everyone actually relies on"},
+    desc:{zh:"你可能不是最耀眼的那一个，但你一定是最重要的那一个。你用行动而不是言语来证明你在乎。你有深厚的责任感，对承诺的事情会负责到底，而且你真心关心你周围的人——不是表演出来的，是骨子里的。这样的人，才是任何社区和团队真正的基石。",
+          en:"You may not be the most visible person in the room, but you are often the most essential. You prove you care through actions, not words. You have a deep sense of responsibility, follow through on every commitment you make, and genuinely care about the people around you — not as a performance but as something bone-deep. People like you are the real foundation of every community and team."},
+    traits:{zh:["高度负责任","以行动表达关怀","有耐心","坚守承诺","重视人情"],en:["Deeply responsible","Caring through action","Patient","Honour every commitment","Value relationships and warmth"]},
+    strengths:{zh:["说到做到，是身边人最可以依赖的对象","有极强的耐心，愿意陪伴别人走过困难","在别人放弃的时候，你还在坚持","用心照顾和维系每一段重要的关系"],en:["Do what you say — the most dependable person around","Extraordinary patience — willing to stay through the hardest times","Still there when everyone else has given up","Thoughtfully nurture every important relationship you have"]},
+    weaknesses:{zh:["太容易把别人的需求放在自己前面","难以拒绝别人，容易过度承诺","不善于为自己的价值发声，可能被低估"],en:["Too quick to put others' needs ahead of your own","Find it hard to say no — tend to over-commit","Do not advocate for yourself well — may be consistently undervalued"]},
+    careers:{zh:["教育工作","社工","医护","行政管理","人力资源"],en:["Education","Social Work","Healthcare","Administration","Human Resources"]},
+    celeb:"朱伟文 Jimmy Choo",
+    match:{zh:["最佳契合: 独立创作人","良好互补: 颠覆者"],en:["Best match: Indie Creator","Good complement: The Disruptor"]},
+    dims:[72,40,32,72]},
+
+  GPRS:{
+    icon:"🎪",
+    name:{zh:"夜市灵魂",en:"Pasar Malam Soul"},
+    sub:{zh:"走到哪里，哪里就热闹起来",en:"Wherever you go, the energy follows"},
+    desc:{zh:"你是那种让任何普通的聚会都变得值得回忆的人。你不需要华丽的场地或特别的安排，只要你在，气氛就对了。你活力充沛，脚踏实地，喜欢人，也真心愿意为身边的人付出。你代表的是大马最朴实的人情味：真实、热情、不造作。",
+          en:"You are the person who makes ordinary gatherings feel worth remembering. You do not need a fancy venue or special arrangements — when you are there, the atmosphere just works. Full of energy, grounded, you genuinely like people and are sincerely willing to give for those around you. You embody Malaysia's most authentic spirit: real, warm, and never pretentious."},
+    traits:{zh:["充满活力","接地气","真诚待人","慷慨","随遇而安"],en:["Full of energy","Down-to-earth","Genuinely warm","Generous","Easy-going in any situation"]},
+    strengths:{zh:["能快速打破陌生人之间的隔阂和尴尬","让身边每个人都感到被看见和被欢迎","在资源有限的情况下创造丰盛的体验","带出真实、没有距离感的群体氛围"],en:["Quickly break the ice between strangers and dissolve awkwardness","Make every person around you feel seen and genuinely welcome","Create abundant experiences even with limited resources","Generate authentic, no-pretense group energy"]},
+    weaknesses:{zh:["太关注别人，有时候忽略了自己的需求","对长期规划不够重视，活在当下有时候会付出代价","容易被别人的情绪所带动，情绪边界有待加强"],en:["So focused on others that your own needs often go unmet","Do not prioritise long-term planning enough — living for the moment has a cost","Easily pulled by others' emotions — your emotional boundaries need strengthening"]},
+    careers:{zh:["零售与服务业","活动管理","餐饮业","培训师","品牌大使"],en:["Retail and Service Industry","Events Management","Food and Beverage","Trainer","Brand Ambassador"]},
+    celeb:"Henry Golding (古尔丁)",
+    match:{zh:["最佳契合: 幕后策略家","良好互补: 老板型"],en:["Best match: The Strategist","Good complement: The Towkay"]},
+    dims:[72,40,32,28]},
+
+  DVLT:{
+    icon:"♟️",
+    name:{zh:"幕后策略家",en:"The Strategist"},
+    sub:{zh:"你不需要站在台上，台上的人都需要你",en:"You do not need to be on stage — the people on stage need you"},
+    desc:{zh:"你是那种安静地看透全局，然后在关键时刻说出最重要的那句话的人。你不追求镁光灯，你追求结果。你的分析能力、独立思考和长远眼光，让你在任何组织里都是不可或缺的存在——即使很多时候别人还没意识到。",
+          en:"You are the one who quietly sees through the whole situation, then says the most important thing at exactly the right moment. You do not chase the spotlight — you chase outcomes. Your analytical ability, independent thinking, and long-range vision make you indispensable in any organisation — even when others have not yet realised it."},
+    traits:{zh:["思维深刻","独立判断","长远眼光","沉稳冷静","结果导向"],en:["Deep thinker","Independent judgment","Long-range perspective","Calm and composed","Results-driven"]},
+    strengths:{zh:["能在纷繁的信息中找到最关键的那条线索","在压力下保持冷静，不被情绪和噪音干扰","能预见别人看不到的风险和机会","独立思考，不轻易被主流意见带着走"],en:["Find the most critical thread in a mass of complex information","Stay composed under pressure — not swayed by emotion or noise","Anticipate risks and opportunities others cannot see coming","Think independently — not easily swept along by prevailing opinion"]},
+    weaknesses:{zh:["太习惯一个人想清楚，有时候忘了分享和沟通","别人可能觉得你难以接近或情感疏离","对自己的能力有时候不够主动表达，容易被低估"],en:["So accustomed to thinking things through alone that you forget to share and communicate","Others may perceive you as hard to approach or emotionally distant","Do not proactively express your capabilities — often get underestimated"]},
+    careers:{zh:["战略顾问","研究分析","政策制定","投资分析","数据科学"],en:["Strategy Consultant","Research and Analysis","Policy Making","Investment Analysis","Data Science"]},
+    celeb:"翁诗杰 Ong Tee Keat",
+    match:{zh:["最佳契合: 夜市灵魂","良好互补: 肉骨茶型（坚守型）"],en:["Best match: Pasar Malam Soul","Good complement: Festival Heart"]},
+    dims:[28,62,68,72]},
+
+  DVLS:{
+    icon:"🎨",
+    name:{zh:"独立创作人",en:"Indie Creator"},
+    sub:{zh:"你走的路，地图上还没有",en:"The path you walk does not exist on any map yet"},
+    desc:{zh:"你用自己的方式看世界，用自己的方式做事，而且你从不需要别人的许可。你有强烈的内在驱动力和独特的创意视角，做出来的东西往往让人意想不到。在大马，你代表的是那种打破了\"照规矩来\"的框架，用真正属于自己的声音创造影响力的人。",
+          en:"You see the world your way, do things your way, and you have never needed permission from anyone. You have a powerful internal drive and a distinctive creative perspective — what you produce consistently surprises people. In Malaysia, you represent those who break the unspoken rule of following the expected path and instead create real impact with an authentically personal voice."},
+    traits:{zh:["创意独特","自我驱动","不走寻常路","敏锐的洞察力","勇于实验"],en:["Distinctively creative","Self-driven","Path-maker not path-follower","Sharp perceptiveness","Bold experimenter"]},
+    strengths:{zh:["能把别人看不到的角度变成独特的创作或解决方案","高度自律于自己真正在乎的项目","不被传统定义限制，能做出真正有突破性的东西","有很强的个人品牌，真实而难以被模仿"],en:["Turn angles others cannot see into distinctive work or solutions","Highly self-disciplined on projects you genuinely care about","Unconstrained by convention — capable of producing genuine breakthroughs","Strong personal brand that is authentic and impossible to copy"]},
+    weaknesses:{zh:["对不感兴趣的事情很难保持动力，容易拖延","有时候太坚持自己的方式，难以接受合作和妥协","独立到一个程度，可能会错过与他人合作的可能性"],en:["Very hard to stay motivated on things you are not genuinely interested in","Sometimes too committed to your own way — struggle to collaborate or compromise","So independent that you may miss powerful opportunities that come through others"]},
+    careers:{zh:["内容创作","设计","广告创意","独立音乐人","建筑与艺术"],en:["Content Creation","Design","Creative Advertising","Independent Musician","Architecture and Art"]},
+    celeb:"Pete Teo (杜汉清)",
+    match:{zh:["最佳契合: 街坊支柱","良好互补: 社区领袖"],en:["Best match: Neighbourhood Pillar","Good complement: Community Champion"]},
+    dims:[28,62,68,28]},
+
+  DVRT:{
+    icon:"📚",
+    name:{zh:"旧灵魂",en:"The Old Soul"},
+    sub:{zh:"你的深度，是这个时代最稀缺的东西",en:"Your depth is the rarest thing in this age"},
+    desc:{zh:"你活在一个什么都讲求快、浅、新的年代，但你选择慢下来，深进去。你有强烈的价值观，对事情有自己深思熟虑的立场，而且你只在真正相信的事情上投入。你对这个世界的理解，比大多数人都深——只是你不常开口，因为你知道深度不能被廉价地表达。",
+          en:"You live in an era that values speed, surface, and novelty — but you choose to go slow and go deep. You have strong values, carefully considered positions, and you only invest in things you truly believe in. Your understanding of the world runs deeper than most — you just do not always speak up, because you know that depth cannot be expressed cheaply."},
+    traits:{zh:["深刻的价值观","有原则","独立思考","沉稳内敛","追求真实"],en:["Deep values","Principled","Independent thinking","Calm and reserved","Seeks authenticity"]},
+    strengths:{zh:["在追求深度和真实上从不妥协","有很强的内在罗盘，不容易被外部压力左右","对自己真正相信的事情，有令人叹服的坚持","能产出有真正深度和厚度的想法和作品"],en:["Never compromise on depth and authenticity","Have a strong internal compass — not easily swayed by external pressure","Remarkable persistence when it comes to things you truly believe in","Produce ideas and work that have genuine substance and depth"]},
+    weaknesses:{zh:["高标准有时候让人感觉难以接近","过于注重深度，在需要快速行动的场合会吃亏","有时候难以接受和自己价值观不同的方式"],en:["High standards can make you seem hard to approach","Prioritising depth puts you at a disadvantage when speed is needed","Sometimes struggle to accept ways of doing things that conflict with your values"]},
+    careers:{zh:["学术研究","写作与出版","法律","哲学与伦理","历史与文化"],en:["Academic Research","Writing and Publishing","Law","Philosophy and Ethics","History and Culture"]},
+    celeb:"林连玉 Lim Lian Geok",
+    match:{zh:["最佳契合: 茶室常客","良好互补: 颠覆者"],en:["Best match: Mamak Regular","Good complement: The Disruptor"]},
+    dims:[28,62,32,72]},
+
+  DVRS:{
+    icon:"🌿",
+    name:{zh:"自由旅人",en:"The Wanderer"},
+    sub:{zh:"你随心而行，走过的地方都留下了温度",en:"You follow your heart, and everywhere you go, you leave warmth behind"},
+    desc:{zh:"你有一种很少见的能力：你能在任何地方、和任何人都找到美好和意义。你不需要精确的目的地，只需要真实的方向感。你的同理心让你能深刻理解别人的感受，你的想象力让你能看到别人看不到的可能性。你用自己的方式，慢慢地，给世界添上了一点温柔。",
+          en:"You have a rare ability — you can find beauty and meaning anywhere, with anyone. You do not need a precise destination, only a genuine sense of direction. Your empathy lets you understand how others feel at a deep level, and your imagination lets you see possibilities that others simply cannot. In your own quiet way, slowly, you add a little tenderness to the world."},
+    traits:{zh:["丰富的同理心","想象力强","真实随性","温柔敏感","能在任何地方找到意义"],en:["Deeply empathetic","Rich imagination","Authentic and spontaneous","Gentle and perceptive","Find meaning anywhere"]},
+    strengths:{zh:["能以别人感到被深深理解的方式倾听和陪伴","在意料之外的地方发现美好和灵感","为所有遇到的关系都带来真实的温暖","以开放的心态接受多元的人和经历"],en:["Listen and be present in ways that make others feel truly understood","Discover beauty and inspiration in unexpected places","Bring genuine warmth to every relationship you encounter","Welcome diverse people and experiences with an open heart"]},
+    weaknesses:{zh:["不够有结构，在需要执行和规划的场合容易失力","太容易被别人的情绪影响，需要注意情绪边界","有时候因为随性而错过了可以争取的机会"],en:["Lack of structure can let you down when execution and planning are required","Too easily affected by others' emotions — emotional boundaries need attention","Spontaneity sometimes means missing opportunities you could have seized"]},
+    careers:{zh:["心理咨询","艺术治疗","旅游与文化","教育","社会企业"],en:["Counselling and Psychology","Art Therapy","Travel and Culture","Education","Social Enterprise"]},
+    celeb:"赵丽薇 Zee Avi",
+    match:{zh:["最佳契合: 职场猛虎","良好互补: 老板型"],en:["Best match: Corporate Tiger","Good complement: The Towkay"]},
+    dims:[28,62,32,28]},
+
+  DPLT:{
+    icon:"🔧",
+    name:{zh:"工匠精神",en:"The Craftsman"},
+    sub:{zh:"别人求快，你求对",en:"While others chase speed, you chase precision"},
+    desc:{zh:"你相信一件事：好的东西是慢慢做出来的。你对自己的工作有近乎严苛的标准，注意到别人会忽略的细节，而且你只愿意交出真正让自己满意的成果。在一个到处充斥粗糙和凑合的世界里，你的用心本身就是一种稀缺。",
+          en:"You believe one thing: good things take time and care to build properly. You hold your work to a standard others might call demanding, notice details everyone else overlooks, and only deliver results you are genuinely satisfied with yourself. In a world full of shortcuts and good-enoughs, your care and precision are themselves a form of rarity."},
+    traits:{zh:["极致细心","高标准","系统化","耐心","对品质的执着"],en:["Exceptional attention to detail","High personal standards","Systematic","Patient","Obsessed with quality"]},
+    strengths:{zh:["做出来的东西品质始终如一，从不将就","能发现并在早期修正别人会忽略的问题","对流程和系统有深入理解，能持续优化","在长期项目上有令人佩服的耐心和坚持"],en:["Consistently deliver quality work — never settle for less","Spot and fix problems early that others would miss completely","Deep understanding of processes and systems — always optimising","Admirable patience and persistence on long-term projects"]},
+    weaknesses:{zh:["对品质的追求有时候会导致过度完美主义和拖延","在需要快速迭代的环境中可能适应较慢","对不够认真的人或粗糙的工作容易感到沮丧"],en:["Pursuit of quality can tip into perfectionism and procrastination","May adapt slowly in environments that require rapid iteration","Easily frustrated by people who are careless or work that is poorly done"]},
+    careers:{zh:["工程设计","建筑","软件开发","品质管控","精密制造"],en:["Engineering and Design","Architecture","Software Development","Quality Assurance","Precision Manufacturing"]},
+    celeb:"曹观友 Chow Kon Yeow",
+    match:{zh:["最佳契合: 节庆灵魂","良好互补: 老板型"],en:["Best match: Festival Heart","Good complement: The Towkay"]},
+    dims:[28,40,68,72]},
+
+  DPLS:{
+    icon:"⚓",
+    name:{zh:"稳定之锚",en:"Steady Hand"},
+    sub:{zh:"风浪再大，有你在就有底气",en:"No matter how rough the waters, your presence gives people confidence"},
+    desc:{zh:"你是那种让别人感到安全的人。不是因为你高调，而是因为你真实、稳定、总是在应该在的地方。你不需要掌声，你只需要把事情做好。在一个很多人喜欢讲排场和刷存在感的环境里，你那种低调扎实的可靠性，其实是最难得的。",
+          en:"You are the person who makes others feel safe — not because you are loud about it, but because you are real, steady, and always where you are needed. You do not need applause; you just need to get things done properly. In an environment where many people chase appearances and visibility, your quiet, solid reliability is actually the rarest quality of all."},
+    traits:{zh:["极度可靠","冷静踏实","低调务实","做事不张扬","以行动证明"],en:["Exceptionally reliable","Calm and grounded","Quietly practical","Action over words","Prove rather than proclaim"]},
+    strengths:{zh:["是团队在压力时最想有的那种人","不慌不忙，在紧急情况下能冷静判断和行动","说得少但做得到，建立了非常真实的信任","默默支撑着很多人，甚至他们自己都不知道"],en:["The person every team wants most when pressure is high","Stay composed in urgent situations — judge and act without panic","Say less, deliver more — build the kind of trust that is absolutely real","Quietly support many people, often without them even realising it"]},
+    weaknesses:{zh:["太不善于为自己发声，可能长期被低估","有时候因为不喜欢冲突而没有说出重要的意见","对新事物和变化的适应可能需要更多时间"],en:["Do not advocate for yourself well — may be chronically underestimated","Sometimes hold back important opinions because you dislike conflict","May need more time than others to adapt to new things and change"]},
+    careers:{zh:["行政与运营","财务管理","医疗行政","后勤与供应链","会计"],en:["Administration and Operations","Financial Management","Healthcare Administration","Logistics and Supply Chain","Accounting"]},
+    celeb:"梁静茹 Fish Leong",
+    match:{zh:["最佳契合: 社区领袖","良好互补: 老板型"],en:["Best match: Community Champion","Good complement: The Towkay"]},
+    dims:[28,40,68,28]},
+
+  DPRT:{
+    icon:"🌊",
+    name:{zh:"忠实派",en:"The Loyalist"},
+    sub:{zh:"不轻易开口，但说出来的，都是真心话",en:"Slow to speak, but when you do, every word is real"},
+    desc:{zh:"你不是一个容易被看穿的人，但对真正了解你的人来说，你是最值得信赖的存在。你有深刻的原则，对自己真正在乎的人和事有着难以动摇的忠诚。你不追求认可，你追求真实。在这个什么都可以快速包装的年代，你的深度是一种稀缺的礼物。",
+          en:"You are not easy to read, but for those who truly know you, you are the most trustworthy person in their world. You have deep principles and an unshakeable loyalty to the people and things you genuinely care about. You do not seek approval — you seek authenticity. In an age where everything can be packaged and sold quickly, your depth is a rare and precious gift."},
+    traits:{zh:["忠诚","有原则","内敛深刻","只对真正在乎的事投入","坚守本心"],en:["Deeply loyal","Principled","Reserved but deep","Fully invest only in what truly matters","Stay true to your core"]},
+    strengths:{zh:["一旦建立信任，是最可以依赖的那种人","对自己的价值观有清晰的认识，很难被带偏","在别人因为压力而妥协的时候，你还是你","深度关系对你来说是真正的，不只是表面的"],en:["Once trust is established, you are the most dependable person around","Clear on your own values — very hard to be led astray","Still yourself when others compromise under pressure","Your deep relationships are genuinely real — not just surface connections"]},
+    weaknesses:{zh:["建立信任需要时间，初期可能显得疏离","很难原谅伤害过自己的人，会记得很久","对自己的想法和感受不善于表达，容易被误解"],en:["Trust takes time to build — can seem distant or cold at first","Very difficult to forgive people who have hurt you — you remember for a long time","Not good at expressing your thoughts and feelings — often misunderstood"]},
+    careers:{zh:["心理咨询","研究","法律","教育","非营利领域"],en:["Counselling","Research","Law","Education","Non-profit Sector"]},
+    celeb:"林吉祥 Lim Kit Siang",
+    match:{zh:["最佳契合: 颠覆者","良好互补: 茶室常客"],en:["Best match: The Disruptor","Good complement: Mamak Regular"]},
+    dims:[28,40,32,72]},
+
+  DPRS:{
+    icon:"🦋",
+    name:{zh:"随性灵魂",en:"Free Spirit"},
+    sub:{zh:"你活得真实，这件事本身就需要勇气",en:"Living authentically takes more courage than most people realise"},
+    desc:{zh:"你做自己，不是因为不在乎别人的想法，而是因为你知道唯一值得活的方式，是真实的那种。你不需要别人的认可来感到安心，你有自己的内在罗盘。你随性、温柔、不造作——在一个很多人努力「经营形象」的世界里，你只是做你自己，这反而成了最有力量的事。",
+          en:"You are yourself — not because you do not care what others think, but because you know the only life worth living is an authentic one. You do not need approval to feel secure; you have your own internal compass. Spontaneous, gentle, and without pretence — in a world where many people work hard to manage their image, simply being yourself turns out to be the most powerful thing of all."},
+    traits:{zh:["真实不造作","随性自在","温柔","不需要外部认可","活出自己的节奏"],en:["Genuine and unpretentious","Spontaneous and free","Gentle","Do not need external validation","Live at your own pace"]},
+    strengths:{zh:["对自己诚实，不会因为社会压力而扭曲自己","能以一种非常真实的方式连接身边的人","在别人因为焦虑而作出仓促决定时，你能等待","有一种让人感到被接受、不需要表演的氛围"],en:["Honest with yourself — you do not distort yourself under social pressure","Connect with people around you in a way that feels genuinely real","Wait patiently when others make rushed decisions out of anxiety","Create an atmosphere where people feel accepted exactly as they are"]},
+    weaknesses:{zh:["对结构和规划的抗拒，有时候会在现实层面吃亏","太随性可能被人误会为不认真或不可靠","对自己的长期方向有时候不够清晰"],en:["Resistance to structure and planning can create real-world disadvantages","Spontaneity can be mistaken for not being serious or reliable","Sometimes lack clarity on your own long-term direction"]},
+    careers:{zh:["自由职业","创意写作","音乐","独立经营","生活方式博主"],en:["Freelance Work","Creative Writing","Music","Independent Business","Lifestyle Content Creator"]},
+    celeb:"纪华志 Kee Hua Chee",
+    match:{zh:["最佳契合: 老板型","良好互补: 职场猛虎"],en:["Best match: The Towkay","Good complement: Corporate Tiger"]},
+    dims:[28,40,32,28]}
+};
+
+var COLORS = ["#378ADD","#1D9E75","#D85A30","#BA7517"];
+var DIMLABELS = {
+  zh:[["外向","内向"],["远见","务实"],["逻辑","感性"],["计划","随性"]],
+  en:[["Gregarious","Introverted"],["Visionary","Practical"],["Logic","Feeling"],["Planned","Spontaneous"]]
+};
+
+function el(id) { return document.getElementById(id); }
+function tx(obj) { return (obj && obj[L]) ? obj[L] : (typeof obj === "string" ? obj : ""); }
+
+function setLang(lang) {
+  L = lang;
+  el("btn-zh").className = (lang === "zh") ? "on" : "";
+  el("btn-en").className = (lang === "en") ? "on" : "";
+  document.documentElement.lang = (lang === "zh") ? "zh-MY" : "en-MY";
+  if (el("s-intro").classList.contains("on")) renderIntro();
+  else if (el("s-q").classList.contains("on")) renderQ();
+  else if (el("s-res").classList.contains("on") && resultCode) renderResult(resultCode);
+}
+
+function renderIntro() {
+  el("i-eyebrow").textContent = (L === "zh") ? "大马华人性格测验" : "Malaysian Chinese Personality Quiz";
+  el("i-desc").textContent = (L === "zh")
+    ? "32道题，16种性格原型。从职场拼劲到生活态度，发现最真实的你。华文 / English 双语，随时切换。"
+    : "32 questions, 16 personality archetypes. From career drive to lifestyle attitude, discover the most authentic you. Switch language anytime.";
+  el("i-start").textContent = (L === "zh") ? "开始测验 — 约5分钟" : "Start Quiz — ~5 minutes";
+  var html = "";
+  for (var i = 0; i < PREVIEW.length; i++) {
+    var tp = PREVIEW[i];
+    html += '<div class="type-chip">'
+      + '<span class="icon">' + tp.icon + '</span>'
+      + '<strong>' + tx(tp.name) + '</strong>'
+      + '<span>' + tx(tp.lbl) + '</span>'
+      + '</div>';
+  }
+  el("type-grid").innerHTML = html;
+}
+
+function goQuiz() {
+  el("s-intro").classList.remove("on");
+  el("s-q").classList.add("on");
+  renderQ();
+}
+
+function renderQ() {
+  var q = Qs[cur];
+  var pct = Math.round((cur / Qs.length) * 100);
+  el("pf").style.width = pct + "%";
+  el("qnum").textContent = (L === "zh")
+    ? ("第" + (cur + 1) + "题，共" + Qs.length + "题")
+    : ("Question " + (cur + 1) + " of " + Qs.length);
+  el("qcat").textContent = tx(q.cats);
+  el("qtxt").textContent = tx(q);
+  el("back-lbl").textContent = (L === "zh") ? "上一题" : "Back";
+  el("back-btn").style.visibility = (cur === 0) ? "hidden" : "visible";
+  var sel = answers[cur];
+  var html = "";
+  for (var i = 0; i < q.opts.length; i++) {
+    var cls = "opt" + (sel === i ? " sel" : "");
+    html += '<button class="' + cls + '" onclick="ans(' + i + ')">'
+      + (L === "zh" ? q.opts[i].zh : q.opts[i].en) + '</button>';
+  }
+  el("qopts").innerHTML = html;
+}
+
+function ans(i) {
+  if (answers[cur] !== null) sc[Qs[cur].opts[answers[cur]].d]--;
+  answers[cur] = i;
+  sc[Qs[cur].opts[i].d]++;
+  var btns = el("qopts").querySelectorAll(".opt");
+  for (var b = 0; b < btns.length; b++) {
+    btns[b].classList.toggle("sel", b === i);
+  }
+  setTimeout(function() {
+    cur++;
+    if (cur >= Qs.length) {
+      calcResult();
+    } else {
+      renderQ();
+      window.scrollTo({top: 0, behavior: "smooth"});
+    }
+  }, 260);
+}
+
+function goBack() {
+  if (cur === 0) return;
+  cur--;
+  renderQ();
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function calcResult() {
+  var g = (sc.G >= sc.D) ? "G" : "D";
+  var v = (sc.V >= sc.P) ? "V" : "P";
+  var l = (sc.L >= sc.R) ? "L" : "R";
+  var s = (sc.T >= sc.S) ? "T" : "S";
+  resultCode = g + v + l + s;
+  el("s-q").classList.remove("on");
+  el("s-res").classList.add("on");
+  renderResult(resultCode);
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function renderResult(code) {
+  var tp = T[code];
+  el("rcode").textContent = code;
+  el("rarch").textContent = tx(tp.name);
+  el("ricon").textContent = tp.icon;
+  el("rname").textContent = tx(tp.name);
+  el("rsub").textContent = tx(tp.sub);
+  el("rdesc").textContent = tx(tp.desc);
+  el("rceleb").textContent = tp.celeb;
+
+  var traitArr = tx(tp.traits);
+  var traitHtml = "";
+  for (var i = 0; i < traitArr.length; i++) {
+    traitHtml += '<span class="trait">' + traitArr[i] + '</span>';
+  }
+  el("rtraits").innerHTML = traitHtml;
+
+  var swArr = tx(tp.strengths);
+  var swHtml = "";
+  for (var s = 0; s < swArr.length; s++) {
+    swHtml += '<li>' + swArr[s] + '</li>';
+  }
+  el("rstrengths").innerHTML = swHtml;
+
+  var wkArr = tx(tp.weaknesses);
+  var wkHtml = "";
+  for (var w = 0; w < wkArr.length; w++) {
+    wkHtml += '<li>' + wkArr[w] + '</li>';
+  }
+  el("rweaknesses").innerHTML = wkHtml;
+
+  var carArr = tx(tp.careers);
+  var carHtml = "";
+  for (var c = 0; c < carArr.length; c++) {
+    carHtml += '<span class="trait">' + carArr[c] + '</span>';
+  }
+  el("rcareers").innerHTML = carHtml;
+
+  var labs = DIMLABELS[L];
+  var dimHtml = "";
+  for (var d = 0; d < labs.length; d++) {
+    dimHtml += '<div class="dim-row">'
+      + '<span class="dim-l">' + labs[d][0] + '</span>'
+      + '<div class="dim-track"><div class="dim-fill" style="width:' + tp.dims[d] + '%;background:' + COLORS[d] + '"></div></div>'
+      + '<span class="dim-r">' + labs[d][1] + '</span>'
+      + '</div>';
+  }
+  el("rdims").innerHTML = dimHtml;
+
+  var matches = tp.match[L];
+  var compatHtml = "";
+  for (var m = 0; m < matches.length; m++) {
+    var parts = matches[m].split(": ");
+    compatHtml += '<div class="compat-item"><div class="compat-lbl">' + parts[0] + '</div><div class="compat-val">' + (parts[1] || matches[m]) + '</div></div>';
+  }
+  el("rcompat").innerHTML = compatHtml;
+
+  el("rc-about").textContent     = (L === "zh") ? "关于你"          : "About You";
+  el("rc-strengths").textContent = (L === "zh") ? "你的优势"        : "Your Strengths";
+  el("rc-weaknesses").textContent= (L === "zh") ? "需要注意的地方"  : "Watch Out For";
+  el("rc-dims").textContent      = (L === "zh") ? "维度分析"        : "Your Dimensions";
+  el("rc-careers").textContent   = (L === "zh") ? "适合的职业方向"  : "Career Directions";
+  el("rc-compat").textContent    = (L === "zh") ? "契合 & 互补"     : "Compatibility";
+  el("rc-celeb").textContent     = (L === "zh") ? "性格相近的大马华人" : "Malaysian Chinese with a Similar Spirit";
+  el("r-share").textContent      = (L === "zh") ? "分享结果"        : "Share Result";
+  el("r-restart").textContent    = (L === "zh") ? "重新测验"        : "Try Again";
+  el("r-ask").textContent        = (L === "zh") ? "深入了解 ↗"      : "Learn More ↗";
+}
+
+function shareResult() {
+  var tp = T[resultCode];
+  var txt = (L === "zh")
+    ? ("我的心型测验结果是 " + resultCode + " — " + tp.icon + " " + tx(tp.name) + "！" + tx(tp.sub) + "。快来测测你是哪种大马华人 → xintype.my")
+    : ("My XinType result is " + resultCode + " — " + tp.icon + " " + tx(tp.name) + "! " + tx(tp.sub) + ". Find out yours → xintype.my");
+  if (navigator.share) {
+    navigator.share({title: "心型 XinType", text: txt});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(txt).then(showToast);
+  } else {
+    showToast();
+  }
+}
+
+function showToast() {
+  var t = el("toast");
+  t.textContent = (L === "zh") ? "已复制！分享给朋友吧 🎉" : "Copied! Share with friends 🎉";
+  t.classList.add("show");
+  setTimeout(function() { t.classList.remove("show"); }, 2800);
+}
+
+function askClaude() {
+  var tp = T[resultCode];
+  var msg = (L === "zh")
+    ? ("我的心型 XinType 测验结果是 " + resultCode + " — " + tx(tp.name) + "（" + tx(tp.sub) + "）。请告诉我更多关于这个性格类型的特点，包括在大马职场和生活文化背景下，这种性格的优势和挑战，以及如何进一步发挥自己的潜能。")
+    : ("My XinType personality result is " + resultCode + " — " + tx(tp.name) + " (" + tx(tp.sub) + "). Tell me more about this personality type, including its strengths and challenges in the Malaysian workplace and cultural context, and how I can develop my potential further.");
+  window.open("https://claude.ai/new?q=" + encodeURIComponent(msg), "_blank");
+}
+
+function restart() {
+  cur = 0;
+  sc = {G:0, D:0, V:0, P:0, L:0, R:0, T:0, S:0};
+  answers = [];
+  for (var i = 0; i < 32; i++) answers.push(null);
+  resultCode = null;
+  el("s-res").classList.remove("on");
+  el("s-intro").classList.add("on");
+  renderIntro();
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+renderIntro();
+</script>
+</body>
+</html>
